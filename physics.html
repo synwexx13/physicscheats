@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика 7-8 класс · Шпаргалка Перышкин</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: #f0f4fa;
+  padding: 1.5rem 1rem;
+  color: #1e2b3c;
+}
+
+.container { max-width: 1400px; margin: 0 auto; }
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0b2b4a;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subhead {
+  font-size: 1rem;
+  color: #4a5f73;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #2c7be0;
+  padding: 0.5rem 1rem;
+  background: #ffffffc0;
+  border-radius: 0 8px 8px 0;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.2rem 1.2rem 1rem;
+  box-shadow: 0 4px 12px rgba(0,20,40,0.06), 0 1px 2px rgba(0,0,0,0.03);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  border: 1px solid #e2eaf2;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0,40,80,0.12);
+  transform: translateY(-2px);
+  border-color: #cbdae9;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #dfe9f3;
+}
+
+.card h2 span { font-size: 1.5rem; line-height: 1; }
+
+.formula-list { display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+
+.formula-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f8fbfe;
+  border: 1px solid transparent;
+  border-left: 4px solid #2c7be0;
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.formula-btn:hover { background: #edf4fc; border-color: #b6d0ec; }
+.formula-btn:active { transform: scale(0.995); }
+
+.formula-btn::after {
+  content: "→ открыть разбор";
+  display: block;
+  font-size: 0.7rem;
+  color: #2c7be0;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.formula {
+  font-family: 'Cambria', 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0a2c4e;
+  margin-bottom: 0.25rem;
+}
+
+.formula .var { font-weight: 400; color: #4d6a8b; font-size: 0.95rem; }
+
+.desc { font-size: 0.85rem; color: #3f556b; line-height: 1.45; }
+
+.units {
+  font-size: 0.78rem;
+  background: #e5eef9;
+  padding: 0.15rem 0.6rem;
+  border-radius: 40px;
+  color: #1d4f80;
+  white-space: nowrap;
+  display: inline-block;
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+
+.example {
+  font-size: 0.82rem;
+  color: #546e87;
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed #c8d8e9;
+  font-style: italic;
+}
+
+.example::before {
+  content: "📌";
+  font-style: normal;
+  font-size: 0.7rem;
+  margin-right: 0.2rem;
+}
+
+/* Мини-страница */
+.page {
+  position: fixed;
+  inset: 0;
+  background: #f0f4fa;
+  z-index: 100;
+  overflow-y: auto;
+  padding: 2rem 1rem 3rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+.page.active { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.page-inner { max-width: 820px; margin: 0 auto; }
+
+.breadcrumbs {
+  font-size: 0.82rem;
+  color: #6b849c;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.breadcrumbs .link {
+  color: #2c7be0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.breadcrumbs .link:hover { color: #0b4c9e; }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  border: 1px solid #cdddec;
+  border-radius: 40px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1e4e7a;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0,30,60,0.04);
+}
+
+.back-btn:hover { background: #eaf2fc; box-shadow: 0 4px 10px rgba(0,40,80,0.08); }
+
+.detail-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.8rem 1.8rem 2rem;
+  box-shadow: 0 8px 26px rgba(0,30,60,0.08);
+  border: 1px solid #e2eaf2;
+}
+
+.detail-tag {
+  display: inline-block;
+  background: #dceafc;
+  color: #185090;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.85rem;
+  border-radius: 40px;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
+}
+
+.detail-title { font-size: 1.9rem; font-weight: 700; color: #0b2b4a; margin-bottom: 0.4rem; line-height: 1.2; }
+
+.detail-formula-big {
+  font-family: 'Cambria', 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #0d3b66;
+  background: #f5faff;
+  border-radius: 16px;
+  padding: 1rem 1.4rem;
+  margin: 1rem 0 1.6rem;
+  text-align: center;
+  border: 1px dashed #b9d2ec;
+}
+
+.detail-section { margin-bottom: 1.5rem; }
+
+.detail-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #185090;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.7rem;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  font-size: 0.95rem;
+  color: #2b4055;
+  background: #f8fbfe;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+}
+
+.legend dt {
+  font-family: 'Cambria', 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #0d3b66;
+  white-space: nowrap;
+}
+
+.legend dd { color: #3f556b; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: baseline; }
+
+.steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.4rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #2b4055;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: #2c7be0;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps li code {
+  font-family: 'Cambria', 'Times New Roman', serif;
+  background: #eef5fd;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0d3b66;
+}
+
+.answer-badge {
+  display: inline-block;
+  background: #e4f5e9;
+  color: #1c6e3c;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.values-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #f8fbfe;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.values-table th, .values-table td {
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #e2eaf2;
+}
+
+.values-table th {
+  background: #eaf2fc;
+  color: #185090;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.values-table tr:last-child td { border-bottom: none; }
+.values-table td:first-child { font-weight: 600; color: #1e3a5f; }
+
+.note-inline {
+  font-size: 0.9rem;
+  background: #fff8e6;
+  border-left: 4px solid #f0b429;
+  padding: 0.75rem 1rem;
+  border-radius: 0 12px 12px 0;
+  color: #6a5420;
+  line-height: 1.5;
+}
+
+.note-inline strong { color: #4d3a0f; }
+
+.note {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  text-align: center;
+  color: #6b849c;
+  border-top: 1px solid #d4e0ec;
+  padding-top: 1rem;
+}
+
+body.page-open { overflow: hidden; }
+
+@media (max-width: 450px) {
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+  .detail-title { font-size: 1.5rem; }
+  .detail-formula-big { font-size: 1.5rem; padding: 0.8rem 1rem; }
+  .detail-card { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚡ Физика 7–8 класс</h1>
+  <div class="subhead">Формулы и примеры по учебникам Перышкина И.М., Иванова А.И. · нажми на формулу, чтобы открыть разбор</div>
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    📚 Все формулы соответствуют программе 7–8 класса по учебникам Перышкина И.М., Иванова А.И.<br>
+    Нажми на любую формулу — откроется мини-страница с примером и значениями.
+  </div>
+</div>
+
+<div class="page" id="page">
+  <div class="page-inner">
+    <div class="breadcrumbs">
+      <button class="link" onclick="closePage()">Физика 7–8 класс</button>
+      <span>›</span>
+      <span id="crumbSection"></span>
+      <span>›</span>
+      <span id="crumbFormula"></span>
+    </div>
+    <button class="back-btn" onclick="closePage()">← Назад ко всем формулам</button>
+    <div class="detail-card">
+      <span class="detail-tag" id="detailTag"></span>
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <div class="detail-formula-big" id="detailFormulaBig"></div>
+      <div class="detail-section">
+        <h3>📖 Обозначения и единицы</h3>
+        <dl class="legend" id="detailLegend"></dl>
+      </div>
+      <div class="detail-section" id="valuesSection">
+        <h3>📊 Типичные значения</h3>
+        <div id="detailValues"></div>
+      </div>
+      <div class="detail-section">
+        <h3>✏️ Пример использования</h3>
+        <div id="detailExample"></div>
+      </div>
+      <div class="detail-section" id="noteSection">
+        <h3>💡 Важно помнить</h3>
+        <div class="note-inline" id="detailNote"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const physicsData = [
+  {
+    id: "motion", icon: "🚀", title: "Движение. Скорость. Путь",
+    formulas: [
+      {
+        id: "speed", short: "v = s / t", shortVar: "(скорость)",
+        shortDesc: "v — скорость, s — путь, t — время", units: "м/с, км/ч",
+        exampleShort: "Автомобиль проехал 600 м за 60 с: v = 600/60 = 10 м/с",
+        title: "Скорость равномерного движения", tag: "Механика · 7 класс",
+        formulaBig: "v = s / t",
+        legend: [["v","скорость тела","м/с (км/ч)"],["s","пройденный путь","м (км)"],["t","время движения","с (ч)"]],
+        values: [["Пешеход","≈ 1,4 м/с (5 км/ч)"],["Велосипедист","≈ 5 м/с (18 км/ч)"],["Автомобиль в городе","≈ 15 м/с (54 км/ч)"],["Скорость звука в воздухе","≈ 340 м/с"]],
+        example: ["Автомобиль проехал <code>s = 600 м</code> за <code>t = 60 с</code>.","Подставляем в формулу: <code>v = 600 / 60</code>.","Считаем: <code>v = 10 м/с</code>."],
+        answer: "v = 10 м/с (это 36 км/ч)",
+        note: "Чтобы перевести м/с в км/ч, умножь на 3,6. Обратно — раздели на 3,6."
+      },
+      {
+        id: "path", short: "s = v · t", shortVar: "(путь)",
+        shortDesc: "s — расстояние, v — скорость, t — время", units: "метр (м)",
+        exampleShort: "При v = 15 м/с за 4 с тело пройдёт s = 15·4 = 60 м",
+        title: "Путь при равномерном движении", tag: "Механика · 7 класс",
+        formulaBig: "s = v · t",
+        legend: [["s","пройденный путь","м"],["v","скорость тела","м/с"],["t","время движения","с"]],
+        values: [["Скорость пешехода","≈ 1,4 м/с"],["Скорость звука","≈ 340 м/с"],["Скорость света","≈ 3·10⁸ м/с"]],
+        example: ["Тело движется со скоростью <code>v = 15 м/с</code> в течение <code>t = 4 с</code>.","Формула: <code>s = v · t</code>.","Подставляем: <code>s = 15 · 4 = 60 м</code>."],
+        answer: "s = 60 м",
+        note: "Формула работает только при равномерном движении (скорость постоянна)."
+      },
+      {
+        id: "time", short: "t = s / v", shortVar: "(время)",
+        shortDesc: "t — время в пути", units: "секунда (с)",
+        exampleShort: "100 м со скоростью 5 м/с → t = 100/5 = 20 с",
+        title: "Время движения", tag: "Механика · 7 класс",
+        formulaBig: "t = s / v",
+        legend: [["t","время движения","с"],["s","пройденный путь","м"],["v","скорость тела","м/с"]],
+        values: [["Пешеход","≈ 1,4 м/с"],["Автомобиль","≈ 15 м/с"],["Самолёт","≈ 250 м/с"]],
+        example: ["Нужно пройти <code>s = 100 м</code> со скоростью <code>v = 5 м/с</code>.","Формула: <code>t = s / v</code>.","Считаем: <code>t = 100 / 5 = 20 с</code>."],
+        answer: "t = 20 с",
+        note: "Это обратная задача к нахождению пути — просто выражаем время из s = v·t."
+      }
+    ]
+  },
+  {
+    id: "density", icon: "⚖️", title: "Плотность. Масса. Объём",
+    formulas: [
+      {
+        id: "density", short: "ρ = m / V", shortVar: "(плотность)",
+        shortDesc: "ρ — плотность, m — масса, V — объём", units: "кг/м³, г/см³",
+        exampleShort: "Тело массой 800 г и объёмом 100 см³: ρ = 800/100 = 8 г/см³",
+        title: "Плотность вещества", tag: "Механика · 7 класс",
+        formulaBig: "ρ = m / V",
+        legend: [["ρ","плотность вещества","кг/м³ (г/см³)"],["m","масса тела","кг (г)"],["V","объём тела","м³ (см³)"]],
+        values: [["Вода","1000 кг/м³"],["Лёд","900 кг/м³"],["Алюминий","2700 кг/м³"],["Железо","7800 кг/м³"],["Свинец","11 300 кг/м³"]],
+        example: ["Тело имеет массу <code>m = 800 г</code> и объём <code>V = 100 см³</code>.","Формула: <code>ρ = m / V</code>.","Считаем: <code>ρ = 800 / 100 = 8 г/см³</code>."],
+        answer: "ρ = 8 г/см³ (это 8000 кг/м³)",
+        note: "1 г/см³ = 1000 кг/м³. Плотность — табличная величина, её часто дают в задачах."
+      },
+      {
+        id: "mass", short: "m = ρ · V", shortVar: "(масса)",
+        shortDesc: "m — масса через плотность и объём", units: "кг",
+        exampleShort: "V = 2 м³, ρ = 800 кг/м³ → m = 800·2 = 1600 кг",
+        title: "Масса через плотность", tag: "Механика · 7 класс",
+        formulaBig: "m = ρ · V",
+        legend: [["m","масса тела","кг"],["ρ","плотность вещества","кг/м³"],["V","объём тела","м³"]],
+        values: [["Плотность воды","1000 кг/м³"],["Плотность керосина","800 кг/м³"],["Плотность бетона","≈ 2200 кг/м³"]],
+        example: ["Объём тела <code>V = 2 м³</code>, вещество — керосин (<code>ρ = 800 кг/м³</code>).","Формула: <code>m = ρ · V</code>.","Считаем: <code>m = 800 · 2 = 1600 кг</code>."],
+        answer: "m = 1600 кг (1,6 т)",
+        note: "Следи за единицами: если ρ в кг/м³, то V должен быть в м³."
+      },
+      {
+        id: "volume", short: "V = m / ρ", shortVar: "(объём)",
+        shortDesc: "V — объём тела", units: "м³",
+        exampleShort: "2 кг / 800 кг/м³ = 0,0025 м³",
+        title: "Объём через массу и плотность", tag: "Механика · 7 класс",
+        formulaBig: "V = m / ρ",
+        legend: [["V","объём тела","м³"],["m","масса тела","кг"],["ρ","плотность вещества","кг/м³"]],
+        values: [["Плотность воды","1000 кг/м³"],["Плотность керосина","800 кг/м³"],["Плотность алюминия","2700 кг/м³"]],
+        example: ["Масса тела <code>m = 2 кг</code>, плотность <code>ρ = 800 кг/м³</code>.","Формула: <code>V = m / ρ</code>.","Считаем: <code>V = 2 / 800 = 0,0025 м³</code>."],
+        answer: "V = 0,0025 м³ (2,5 л)",
+        note: "1 м³ = 1000 л. 0,0025 м³ = 2,5 л — полезно для бытовых задач."
+      }
+    ]
+  },
+  {
+    id: "gravity", icon: "🌍", title: "Сила тяжести. Вес тела",
+    formulas: [
+      {
+        id: "gravity-force", short: "Fтяж = m · g", shortVar: "(сила тяжести)",
+        shortDesc: "m — масса, g ≈ 10 м/с²", units: "ньютон (Н)",
+        exampleShort: "Тело 5 кг → F = 5 · 10 = 50 Н",
+        title: "Сила тяжести", tag: "Механика · 7 класс",
+        formulaBig: "F<sub>тяж</sub> = m · g",
+        legend: [["F<sub>тяж</sub>","сила тяжести","Н"],["m","масса тела","кг"],["g","ускорение свободного падения ≈ 10 м/с²","м/с²"]],
+        values: [["g на Земле","9,8 ≈ 10 м/с²"],["g на Луне","≈ 1,6 м/с²"],["g на Марсе","≈ 3,7 м/с²"]],
+        example: ["Масса тела <code>m = 5 кг</code>, <code>g ≈ 10 м/с²</code>.","Формула: <code>F<sub>тяж</sub> = m · g</code>.","Считаем: <code>F<sub>тяж</sub> = 5 · 10 = 50 Н</code>."],
+        answer: "Fтяж = 50 Н",
+        note: "В школьных задачах g обычно округляют до 10 м/с², если не сказано иное."
+      },
+      {
+        id: "weight", short: "P = m · g", shortVar: "(вес тела)",
+        shortDesc: "P — вес (сила на опору/подвес)", units: "Н",
+        exampleShort: "Человек 60 кг весит P ≈ 600 Н",
+        title: "Вес тела", tag: "Механика · 7 класс",
+        formulaBig: "P = m · g",
+        legend: [["P","вес тела (сила на опору или подвес)","Н"],["m","масса тела","кг"],["g","ускорение свободного падения ≈ 10 м/с²","м/с²"]],
+        values: [["Яблоко (100 г)","≈ 1 Н"],["Человек (60 кг)","≈ 600 Н"],["Легковой автомобиль (1,5 т)","≈ 15 000 Н"]],
+        example: ["Человек массой <code>m = 60 кг</code>.","Вес в покое на горизонтальной опоре: <code>P = m · g</code>.","Считаем: <code>P = 60 · 10 = 600 Н</code>."],
+        answer: "P = 600 Н",
+        note: "Вес и сила тяжести — разные силы! Вес приложен к опоре, а сила тяжести — к телу. Численно совпадают, только если тело покоится на горизонтальной опоре."
+      }
+    ]
+  },
+  {
+    id: "pressure", icon: "📐", title: "Давление твёрдых тел и жидкостей",
+    formulas: [
+      {
+        id: "pressure-solid", short: "p = F / S", shortVar: "(давление)",
+        shortDesc: "p — давление, F — сила давления, S — площадь", units: "Паскаль (Па)",
+        exampleShort: "F = 450 Н на S = 0,03 м² → p = 450/0,03 = 15 000 Па",
+        title: "Давление твёрдого тела", tag: "Механика · 7 класс",
+        formulaBig: "p = F / S",
+        legend: [["p","давление","Па (Н/м²)"],["F","сила давления (обычно вес)","Н"],["S","площадь опоры","м²"]],
+        values: [["Атмосферное давление","≈ 101 300 Па"],["Давление лыжника на снег","≈ 2–3 кПа"],["Давление гвоздя под молотком","≈ 10⁷ Па"]],
+        example: ["Сила давления <code>F = 450 Н</code>, площадь <code>S = 0,03 м²</code>.","Формула: <code>p = F / S</code>.","Считаем: <code>p = 450 / 0,03 = 15 000 Па = 15 кПа</code>."],
+        answer: "p = 15 000 Па (15 кПа)",
+        note: "Чем меньше площадь, тем больше давление при той же силе — поэтому нож острый, а лыжи широкие."
+      },
+      {
+        id: "pressure-liquid", short: "p = ρ · g · h", shortVar: "(давление жидкости)",
+        shortDesc: "ρ — плотность жидкости, h — глубина", units: "Па",
+        exampleShort: "Вода (ρ = 1000) на глубине 2 м: p = 1000·10·2 = 20 000 Па",
+        title: "Давление жидкости на глубине", tag: "Механика · 7 класс",
+        formulaBig: "p = ρ · g · h",
+        legend: [["p","давление жидкости","Па"],["ρ","плотность жидкости","кг/м³"],["g","ускорение свободного падения ≈ 10 м/с²","м/с²"],["h","глубина (высота столба жидкости)","м"]],
+        values: [["Вода","ρ = 1000 кг/м³"],["Ртуть","ρ = 13 600 кг/м³"],["Керосин","ρ = 800 кг/м³"]],
+        example: ["Вода, глубина <code>h = 2 м</code>, <code>ρ = 1000 кг/м³</code>.","Формула: <code>p = ρ · g · h</code>.","Считаем: <code>p = 1000 · 10 · 2 = 20 000 Па = 20 кПа</code>."],
+        answer: "p = 20 000 Па (20 кПа)",
+        note: "Давление зависит только от плотности жидкости и глубины, но не от формы сосуда."
+      }
+    ]
+  },
+  {
+    id: "archimedes", icon: "💧", title: "Сила Архимеда",
+    formulas: [
+      {
+        id: "archimedes-force", short: "FА = ρж · g · Vпогр", shortVar: "(сила Архимеда)",
+        shortDesc: "ρж — плотность жидкости/газа, Vпогр — объём погружённой части", units: "Н",
+        exampleShort: "Тело объёмом 0,5 м³ в воде: FА = 1000·10·0,5 = 5000 Н",
+        title: "Закон Архимеда", tag: "Механика · 7 класс",
+        formulaBig: "F<sub>А</sub> = ρ<sub>ж</sub> · g · V<sub>погр</sub>",
+        legend: [["F<sub>А</sub>","сила Архимеда (выталкивающая)","Н"],["ρ<sub>ж</sub>","плотность жидкости или газа","кг/м³"],["g","ускорение свободного падения ≈ 10 м/с²","м/с²"],["V<sub>погр</sub>","объём погружённой части тела","м³"]],
+        values: [["Вода","ρ = 1000 кг/м³"],["Керосин","ρ = 800 кг/м³"],["Ртуть","ρ = 13 600 кг/м³"],["Воздух (у поверхности)","ρ ≈ 1,29 кг/м³"]],
+        example: ["Тело объёмом <code>V = 0,5 м³</code> полностью погружено в воду (<code>ρ = 1000 кг/м³</code>).","Формула: <code>F<sub>А</sub> = ρ<sub>ж</sub> · g · V<sub>погр</sub></code>.","Считаем: <code>F<sub>А</sub> = 1000 · 10 · 0,5 = 5000 Н</code>."],
+        answer: "FА = 5000 Н (5 кН)",
+        note: "Условие плавания: если ρ тела < ρ жидкости — плавает; равна — находится внутри; больше — тонет."
+      }
+    ]
+  },
+  {
+    id: "work", icon: "🔧", title: "Работа. Мощность. КПД",
+    formulas: [
+      {
+        id: "work", short: "A = F · s", shortVar: "(механическая работа)",
+        shortDesc: "A — работа, F — сила, s — путь", units: "Джоуль (Дж)",
+        exampleShort: "Сила 20 Н на пути 5 м → A = 100 Дж",
+        title: "Механическая работа", tag: "Механика · 7 класс",
+        formulaBig: "A = F · s",
+        legend: [["A","механическая работа","Дж"],["F","сила, действующая по направлению движения","Н"],["s","пройденный путь","м"]],
+        values: [["Подъём яблока (100 г) на 1 м","≈ 1 Дж"],["Работа при прыжке человека","≈ 1000 Дж"],["1 кВт·ч","= 3 600 000 Дж"]],
+        example: ["Сила <code>F = 20 Н</code> действует на пути <code>s = 5 м</code>.","Формула: <code>A = F · s</code>.","Считаем: <code>A = 20 · 5 = 100 Дж</code>."],
+        answer: "A = 100 Дж",
+        note: "Работа равна нулю, если сила перпендикулярна движению (например, сила тяжести при горизонтальном движении)."
+      },
+      {
+        id: "power", short: "N = A / t", shortVar: "(мощность)",
+        shortDesc: "N — мощность, t — время", units: "Ватт (Вт)",
+        exampleShort: "Работа 600 Дж за 30 с → N = 20 Вт",
+        title: "Мощность", tag: "Механика · 7 класс",
+        formulaBig: "N = A / t",
+        legend: [["N","мощность","Вт"],["A","работа","Дж"],["t","время выполнения работы","с"]],
+        values: [["Мощность человека при ходьбе","≈ 60–100 Вт"],["Лампа накаливания","≈ 60 Вт"],["Мощность автомобиля","≈ 100 000 Вт (100 кВт)"]],
+        example: ["Совершена работа <code>A = 600 Дж</code> за <code>t = 30 с</code>.","Формула: <code>N = A / t</code>.","Считаем: <code>N = 600 / 30 = 20 Вт</code>."],
+        answer: "N = 20 Вт",
+        note: "1 кВт = 1000 Вт. Мощность показывает, как быстро совершается работа."
+      },
+      {
+        id: "efficiency", short: "η = Aполезн / Aзатр · 100%", shortVar: "(КПД)",
+        shortDesc: "КПД — коэффициент полезного действия", units: "%",
+        exampleShort: "Полезная 400 Дж из 500 затраченных → η = 80%",
+        title: "Коэффициент полезного действия", tag: "Механика · 7 класс",
+        formulaBig: "η = A<sub>полезн</sub> / A<sub>затр</sub> · 100%",
+        legend: [["η","КПД (коэффициент полезного действия)","%"],["A<sub>полезн</sub>","полезная работа","Дж"],["A<sub>затр</sub>","затраченная (полная) работа","Дж"]],
+        values: [["КПД наклонной плоскости","≈ 60–80%"],["КПД блока","≈ 90–95%"],["КПД двигателя автомобиля","≈ 25–35%"]],
+        example: ["Полезная работа <code>A<sub>полезн</sub> = 400 Дж</code>, затраченная <code>A<sub>затр</sub> = 500 Дж</code>.","Формула: <code>η = A<sub>полезн</sub> / A<sub>затр</sub> · 100%</code>.","Считаем: <code>η = 400 / 500 · 100% = 80%</code>."],
+        answer: "η = 80%",
+        note: "КПД всегда меньше 100% — часть работы уходит на преодоление трения и нагревание."
+      }
+    ]
+  },
+  {
+    id: "elastic", icon: "🔩", title: "Сила упругости. Трение",
+    formulas: [
+      {
+        id: "hooke", short: "Fупр = k · Δx", shortVar: "(закон Гука)",
+        shortDesc: "k — жёсткость, Δx — удлинение", units: "Н/м, Н",
+        exampleShort: "Пружина k = 100 Н/м, растянута на 0,05 м → F = 5 Н",
+        title: "Закон Гука", tag: "Механика · 7 класс",
+        formulaBig: "F<sub>упр</sub> = k · Δx",
+        legend: [["F<sub>упр</sub>","сила упругости","Н"],["k","жёсткость пружины","Н/м"],["Δx","удлинение (деформация) пружины","м"]],
+        values: [["Жёсткость школьной пружины","≈ 100 Н/м"],["Жёсткость жёсткой пружины","≈ 1000 Н/м"]],
+        example: ["Пружина жёсткостью <code>k = 100 Н/м</code> растянута на <code>Δx = 0,05 м</code>.","Формула: <code>F<sub>упр</sub> = k · Δx</code>.","Считаем: <code>F<sub>упр</sub> = 100 · 0,05 = 5 Н</code>."],
+        answer: "Fупр = 5 Н",
+        note: "Закон Гука справедлив только для малых деформаций (пока пружина не растянута слишком сильно)."
+      },
+      {
+        id: "friction", short: "Fтр = μ · N", shortVar: "(сила трения)",
+        shortDesc: "μ — коэффициент трения, N — сила реакции опоры", units: "Н",
+        exampleShort: "μ = 0,3, N = 50 Н → Fтр = 15 Н",
+        title: "Сила трения скольжения", tag: "Механика · 7 класс",
+        formulaBig: "F<sub>тр</sub> = μ · N",
+        legend: [["F<sub>тр</sub>","сила трения","Н"],["μ","коэффициент трения","безразмерный"],["N","сила нормальной реакции опоры","Н"]],
+        values: [["Дерево по дереву","μ ≈ 0,3–0,5"],["Металл по металлу","μ ≈ 0,1–0,3"],["Резина по сухому асфальту","μ ≈ 0,7"]],
+        example: ["Коэффициент трения <code>μ = 0,3</code>, сила реакции опоры <code>N = 50 Н</code>.","Формула: <code>F<sub>тр</sub> = μ · N</code>.","Считаем: <code>F<sub>тр</sub> = 0,3 · 50 = 15 Н</code>."],
+        answer: "Fтр = 15 Н",
+        note: "Если тело на горизонтальной поверхности и других вертикальных сил нет, то N = m·g."
+      }
+    ]
+  },
+  {
+    id: "electricity", icon: "⚡", title: "Электрический ток",
+    formulas: [
+      {
+        id: "current", short: "I = q / t", shortVar: "(сила тока)",
+        shortDesc: "I — сила тока, q — заряд, t — время", units: "Ампер (А)",
+        exampleShort: "Заряд 10 Кл за 2 с → I = 5 А",
+        title: "Сила тока", tag: "Электричество · 8 класс",
+        formulaBig: "I = q / t",
+        legend: [["I","сила тока","А"],["q","электрический заряд","Кл"],["t","время прохождения заряда","с"]],
+        values: [["Ток в лампочке фонарика","≈ 0,2–0,5 А"],["Ток в бытовой сети (прибор)","≈ 1–10 А"],["Ток в проводе при КЗ","может быть > 100 А"]],
+        example: ["Через проводник прошёл заряд <code>q = 10 Кл</code> за <code>t = 2 с</code>.","Формула: <code>I = q / t</code>.","Считаем: <code>I = 10 / 2 = 5 А</code>."],
+        answer: "I = 5 А",
+        note: "1 А — это когда за 1 секунду через сечение проходит заряд 1 Кл."
+      },
+      {
+        id: "voltage", short: "U = A / q", shortVar: "(напряжение)",
+        shortDesc: "U — напряжение, A — работа тока", units: "Вольт (В)",
+        exampleShort: "Работа 20 Дж при переносе 4 Кл → U = 5 В",
+        title: "Электрическое напряжение", tag: "Электричество · 8 класс",
+        formulaBig: "U = A / q",
+        legend: [["U","напряжение","В"],["A","работа электрического поля","Дж"],["q","заряд","Кл"]],
+        values: [["Батарейка AA","1,5 В"],["USB-зарядка","5 В"],["Бытовая сеть в России","220 В"],["Молния","до 10⁹ В"]],
+        example: ["При переносе заряда <code>q = 4 Кл</code> совершена работа <code>A = 20 Дж</code>.","Формула: <code>U = A / q</code>.","Считаем: <code>U = 20 / 4 = 5 В</code>."],
+        answer: "U = 5 В",
+        note: "Напряжение показывает, какую работу совершает электрическое поле при переносе единичного заряда."
+      },
+      {
+        id: "resistance", short: "R = ρ · l / S", shortVar: "(сопротивление)",
+        shortDesc: "ρ — удельное сопротивление, l — длина, S — сечение", units: "Ом",
+        exampleShort: "Медный провод: ρ = 0,017, l = 10 м, S = 0,1 мм² → R ≈ 1,7 Ом",
+        title: "Сопротивление проводника", tag: "Электричество · 8 класс",
+        formulaBig: "R = ρ · l / S",
+        legend: [["R","сопротивление","Ом"],["ρ","удельное сопротивление материала","Ом·мм²/м"],["l","длина проводника","м"],["S","площадь поперечного сечения","мм²"]],
+        values: [["Удельное сопротивление меди","ρ ≈ 0,017 Ом·мм²/м"],["Удельное сопротивление алюминия","ρ ≈ 0,028 Ом·мм²/м"],["Удельное сопротивление нихрома","ρ ≈ 1,1 Ом·мм²/м"]],
+        example: ["Медный провод: <code>ρ = 0,017 Ом·мм²/м</code>, длина <code>l = 10 м</code>, сечение <code>S = 0,1 мм²</code>.","Формула: <code>R = ρ · l / S</code>.","Считаем: <code>R = 0,017 · 10 / 0,1 = 1,7 Ом</code>."],
+        answer: "R ≈ 1,7 Ом",
+        note: "Чем длиннее провод — тем больше сопротивление, чем толще (больше S) — тем меньше."
+      }
+    ]
+  },
+  {
+    id: "ohm", icon: "🔌", title: "Закон Ома. Соединения",
+    formulas: [
+      {
+        id: "ohm-law", short: "I = U / R", shortVar: "(закон Ома)",
+        shortDesc: "I — сила тока, U — напряжение, R — сопротивление", units: "А",
+        exampleShort: "U = 12 В, R = 4 Ом → I = 3 А",
+        title: "Закон Ома для участка цепи", tag: "Электричество · 8 класс",
+        formulaBig: "I = U / R",
+        legend: [["I","сила тока","А"],["U","напряжение","В"],["R","сопротивление","Ом"]],
+        values: [["Сопротивление лампы","≈ 10–500 Ом"],["Сопротивление человека","≈ 1000–100 000 Ом"]],
+        example: ["Напряжение <code>U = 12 В</code>, сопротивление <code>R = 4 Ом</code>.","Формула: <code>I = U / R</code>.","Считаем: <code>I = 12 / 4 = 3 А</code>."],
+        answer: "I = 3 А",
+        note: "Отсюда легко получить U = I·R и R = U/I — запомни все три вида."
+      },
+      {
+        id: "series", short: "Последовательно: R = R₁ + R₂", shortVar: "(последовательное соединение)",
+        shortDesc: "I₁ = I₂, U = U₁ + U₂", units: "Ом",
+        exampleShort: "R₁ = 2 Ом, R₂ = 3 Ом → Rобщ = 5 Ом",
+        title: "Последовательное соединение", tag: "Электричество · 8 класс",
+        formulaBig: "I = I₁ = I₂; U = U₁ + U₂; R = R₁ + R₂",
+        legend: [["I","сила тока одинакова на всех участках","А"],["U","общее напряжение — сумма напряжений","В"],["R","общее сопротивление — сумма сопротивлений","Ом"]],
+        values: [["Два резистора 2 и 3 Ом","Rобщ = 5 Ом"],["Лампочки в гирлянде","соединены последовательно"]],
+        example: ["Резисторы <code>R₁ = 2 Ом</code> и <code>R₂ = 3 Ом</code> соединены последовательно.","Формула: <code>R = R₁ + R₂</code>.","Считаем: <code>R = 2 + 3 = 5 Ом</code>."],
+        answer: "Rобщ = 5 Ом",
+        note: "При последовательном соединении один путь для тока: если перегорит одна лампа — цепь разомкнётся."
+      },
+      {
+        id: "parallel", short: "Параллельно: 1/R = 1/R₁ + 1/R₂", shortVar: "(параллельное соединение)",
+        shortDesc: "U₁ = U₂, I = I₁ + I₂", units: "Ом",
+        exampleShort: "Два резистора по 6 Ом → Rобщ = 3 Ом",
+        title: "Параллельное соединение", tag: "Электричество · 8 класс",
+        formulaBig: "U = U₁ = U₂; I = I₁ + I₂; 1/R = 1/R₁ + 1/R₂",
+        legend: [["U","напряжение одинаково на всех ветвях","В"],["I","общий ток — сумма токов в ветвях","А"],["R","общее сопротивление","Ом"]],
+        values: [["Два резистора по 6 Ом","Rобщ = 3 Ом"],["Розетки в квартире","соединены параллельно"]],
+        example: ["Два резистора <code>R₁ = R₂ = 6 Ом</code> соединены параллельно.","Формула: <code>1/R = 1/R₁ + 1/R₂ = 1/6 + 1/6 = 2/6 = 1/3</code>.","Значит, <code>R = 3 Ом</code>."],
+        answer: "Rобщ = 3 Ом",
+        note: "При параллельном соединении общее сопротивление всегда меньше наименьшего из сопротивлений."
+      }
+    ]
+  },
+  {
+    id: "joule", icon: "🔥", title: "Работа тока. Закон Джоуля–Ленца",
+    formulas: [
+      {
+        id: "current-work", short: "A = U · I · t", shortVar: "(работа тока)",
+        shortDesc: "A — работа электрического тока", units: "Дж",
+        exampleShort: "U = 220 В, I = 0,5 А, t = 10 с → A = 1100 Дж",
+        title: "Работа электрического тока", tag: "Электричество · 8 класс",
+        formulaBig: "A = U · I · t",
+        legend: [["A","работа тока","Дж"],["U","напряжение","В"],["I","сила тока","А"],["t","время","с"]],
+        values: [["1 кВт·ч","= 3 600 000 Дж"],["Работа чайника (2 кВт) за 1 мин","= 120 000 Дж"]],
+        example: ["<code>U = 220 В</code>, <code>I = 0,5 А</code>, <code>t = 10 с</code>.","Формула: <code>A = U · I · t</code>.","Считаем: <code>A = 220 · 0,5 · 10 = 1100 Дж</code>."],
+        answer: "A = 1100 Дж",
+        note: "В быту работу тока измеряют в кВт·ч: 1 кВт·ч = 3 600 000 Дж."
+      },
+      {
+        id: "current-power", short: "P = U · I", shortVar: "(мощность тока)",
+        shortDesc: "P — электрическая мощность", units: "Вт",
+        exampleShort: "Лампа 12 В × 2 А = 24 Вт",
+        title: "Мощность электрического тока", tag: "Электричество · 8 класс",
+        formulaBig: "P = U · I",
+        legend: [["P","мощность тока","Вт"],["U","напряжение","В"],["I","сила тока","А"]],
+        values: [["Лампа накаливания","≈ 60 Вт"],["Электрочайник","≈ 2000 Вт"],["Компьютер","≈ 300–500 Вт"]],
+        example: ["Напряжение <code>U = 12 В</code>, сила тока <code>I = 2 А</code>.","Формула: <code>P = U · I</code>.","Считаем: <code>P = 12 · 2 = 24 Вт</code>."],
+        answer: "P = 24 Вт",
+        note: "Из закона Ома можно выразить: P = I²·R = U²/R."
+      },
+      {
+        id: "joule-lenz", short: "Q = I² · R · t", shortVar: "(закон Джоуля–Ленца)",
+        shortDesc: "Q — количество теплоты, выделяемое проводником", units: "Дж",
+        exampleShort: "I = 2 А, R = 5 Ом, t = 10 с → Q = 4·5·10 = 200 Дж",
+        title: "Закон Джоуля–Ленца", tag: "Электричество · 8 класс",
+        formulaBig: "Q = I² · R · t",
+        legend: [["Q","количество теплоты","Дж"],["I","сила тока","А"],["R","сопротивление","Ом"],["t","время","с"]],
+        values: [["Нагрев провода утюга","Q выделяется за счёт R"],["Короткое замыкание","R мало, но I огромен → Q велико"]],
+        example: ["<code>I = 2 А</code>, <code>R = 5 Ом</code>, <code>t = 10 с</code>.","Формула: <code>Q = I² · R · t</code>.","Считаем: <code>Q = 2² · 5 · 10 = 4 · 5 · 10 = 200 Дж</code>."],
+        answer: "Q = 200 Дж",
+        note: "Именно поэтому провода греются: чем больше ток и сопротивление, тем сильнее нагрев."
+      }
+    ]
+  },
+  {
+    id: "heat", icon: "🌡️", title: "Тепловые явления",
+    formulas: [
+      {
+        id: "heating", short: "Q = c · m · (t₂ – t₁)", shortVar: "(нагревание/охлаждение)",
+        shortDesc: "c — удельная теплоёмкость, m — масса, Δt — изменение температуры", units: "Дж",
+        exampleShort: "Вода 2 кг, c = 4200, Δt = 10°C → Q = 84 000 Дж",
+        title: "Количество теплоты при нагревании", tag: "Тепловые явления · 8 класс",
+        formulaBig: "Q = c · m · (t₂ – t₁)",
+        legend: [["Q","количество теплоты","Дж"],["c","удельная теплоёмкость","Дж/(кг·°C)"],["m","масса","кг"],["t₂ – t₁","изменение температуры","°C"]],
+        values: [["Вода","c = 4200 Дж/(кг·°C)"],["Алюминий","c = 920 Дж/(кг·°C)"],["Железо","c = 460 Дж/(кг·°C)"]],
+        example: ["Вода: <code>m = 2 кг</code>, <code>c = 4200 Дж/(кг·°C)</code>, <code>Δt = 10°C</code>.","Формула: <code>Q = c · m · Δt</code>.","Считаем: <code>Q = 4200 · 2 · 10 = 84 000 Дж</code>."],
+        answer: "Q = 84 000 Дж (84 кДж)",
+        note: "При охлаждении Q считается так же, но теплота отдаётся (Δt берётся по модулю)."
+      },
+      {
+        id: "melting", short: "Q = λ · m", shortVar: "(плавление)",
+        shortDesc: "λ — удельная теплота плавления", units: "Дж",
+        exampleShort: "Лёд 0,5 кг, λ = 3,4·10⁵ → Q ≈ 170 000 Дж",
+        title: "Плавление и кристаллизация", tag: "Тепловые явления · 8 класс",
+        formulaBig: "Q = λ · m",
+        legend: [["Q","количество теплоты","Дж"],["λ","удельная теплота плавления","Дж/кг"],["m","масса","кг"]],
+        values: [["Лёд","λ = 3,4·10⁵ Дж/кг"],["Алюминий","λ = 3,9·10⁵ Дж/кг"],["Свинец","λ = 0,25·10⁵ Дж/кг"]],
+        example: ["Лёд массой <code>m = 0,5 кг</code>, <code>λ = 3,4·10⁵ Дж/кг</code>.","Формула: <code>Q = λ · m</code>.","Считаем: <code>Q = 3,4·10⁵ · 0,5 = 1,7·10⁵ Дж = 170 000 Дж</code>."],
+        answer: "Q = 170 000 Дж (170 кДж)",
+        note: "Температура при плавлении не меняется — вся энергия идёт на разрушение кристаллической решётки."
+      },
+      {
+        id: "vaporization", short: "Q = L · m", shortVar: "(парообразование)",
+        shortDesc: "L — удельная теплота парообразования", units: "Дж",
+        exampleShort: "Вода 0,2 кг, L = 2,3·10⁶ → Q = 460 000 Дж",
+        title: "Парообразование и конденсация", tag: "Тепловые явления · 8 класс",
+        formulaBig: "Q = L · m",
+        legend: [["Q","количество теплоты","Дж"],["L","удельная теплота парообразования","Дж/кг"],["m","масса","кг"]],
+        values: [["Вода","L = 2,3·10⁶ Дж/кг"],["Спирт","L = 0,9·10⁶ Дж/кг"]],
+        example: ["Вода массой <code>m = 0,2 кг</code>, <code>L = 2,3·10⁶ Дж/кг</code>.","Формула: <code>Q = L · m</code>.","Считаем: <code>Q = 2,3·10⁶ · 0,2 = 4,6·10⁵ Дж = 460 000 Дж</code>."],
+        answer: "Q = 460 000 Дж (460 кДж)",
+        note: "При конденсации пара теплота, наоборот, выделяется — это используется в отоплении."
+      },
+      {
+        id: "combustion", short: "Q = q · m", shortVar: "(сгорание топлива)",
+        shortDesc: "q — удельная теплота сгорания", units: "Дж",
+        exampleShort: "Бензин 2 кг, q = 4,6·10⁷ → Q = 92 000 000 Дж",
+        title: "Сгорание топлива", tag: "Тепловые явления · 8 класс",
+        formulaBig: "Q = q · m",
+        legend: [["Q","количество теплоты","Дж"],["q","удельная теплота сгорания","Дж/кг"],["m","масса топлива","кг"]],
+        values: [["Бензин","q = 4,6·10⁷ Дж/кг"],["Природный газ","q ≈ 4,4·10⁷ Дж/кг"],["Каменный уголь","q = 2,7·10⁷ Дж/кг"]],
+        example: ["Бензин массой <code>m = 2 кг</code>, <code>q = 4,6·10⁷ Дж/кг</code>.","Формула: <code>Q = q · m</code>.","Считаем: <code>Q = 4,6·10⁷ · 2 = 9,2·10⁷ Дж = 92 000 000 Дж</code>."],
+        answer: "Q = 92 000 000 Дж (92 МДж)",
+        note: "Это полная энергия, которая выделится при сгорании; реально часть уходит с выхлопом и нагревом."
+      }
+    ]
+  },
+  {
+    id: "transformer", icon: "🔄", title: "Трансформатор",
+    formulas: [
+      {
+        id: "transformer-ratio", short: "U₁ / U₂ = N₁ / N₂", shortVar: "(коэффициент трансформации)",
+        shortDesc: "N₁, N₂ — число витков в обмотках", units: "—",
+        exampleShort: "N₁ = 1000, N₂ = 100, U₁ = 220 В → U₂ = 22 В",
+        title: "Трансформатор", tag: "Электромагнетизм · 8 класс",
+        formulaBig: "U₁ / U₂ = N₁ / N₂",
+        legend: [["U₁, U₂","напряжения на первичной и вторичной обмотках","В"],["N₁, N₂","число витков в обмотках","—"]],
+        values: [["Повышающий трансформатор","N₂ > N₁"],["Понижающий трансформатор","N₂ < N₁"]],
+        example: ["<code>N₁ = 1000</code>, <code>N₂ = 100</code>, <code>U₁ = 220 В</code>.","Формула: <code>U₁ / U₂ = N₁ / N₂</code> → <code>U₂ = U₁ · N₂ / N₁</code>.","Считаем: <code>U₂ = 220 · 100 / 1000 = 22 В</code>."],
+        answer: "U₂ = 22 В (понижающий)",
+        note: "Если N₂ > N₁ — повышающий; если N₂ < N₁ — понижающий. Мощность почти сохраняется (идеальный трансформатор)."
+      }
+    ]
+  }
+];
+
+/* ---------- РЕНДЕР КАРТОЧЕК ---------- */
+const grid = document.getElementById("grid");
+
+physicsData.forEach(section => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const h2 = document.createElement("h2");
+  h2.innerHTML = `<span>${section.icon}</span> ${section.title}`;
+  card.appendChild(h2);
+
+  const list = document.createElement("div");
+  list.className = "formula-list";
+
+  section.formulas.forEach(f => {
+    const btn = document.createElement("button");
+    btn.className = "formula-btn";
+    btn.onclick = () => openPage(section, f);
+    btn.innerHTML = `
+      <div class="formula">${f.short} <span class="var">${f.shortVar || ""}</span></div>
+      <div class="desc">${f.shortDesc}</div>
+      <div class="units">${f.units}</div>
+      <div class="example">${f.exampleShort}</div>
+    `;
+    list.appendChild(btn);
+  });
+
+  card.appendChild(list);
+  grid.appendChild(card);
+});
+
+/* ---------- МИНИ-СТРАНИЦА ---------- */
+const page = document.getElementById("page");
+
+function openPage(section, formula) {
+  document.getElementById("crumbSection").textContent = section.title;
+  document.getElementById("crumbFormula").textContent = formula.title;
+
+  document.getElementById("detailTag").textContent = formula.tag;
+  document.getElementById("detailTitle").textContent = formula.title;
+  document.getElementById("detailFormulaBig").innerHTML = formula.formulaBig;
+
+  const legendEl = document.getElementById("detailLegend");
+  legendEl.innerHTML = "";
+  formula.legend.forEach(([sym, meaning, unit]) => {
+    const dt = document.createElement("dt");
+    dt.innerHTML = sym;
+    const dd = document.createElement("dd");
+    dd.innerHTML = `${meaning} <span class="units">${unit}</span>`;
+    legendEl.appendChild(dt);
+    legendEl.appendChild(dd);
+  });
+
+  const valuesSection = document.getElementById("valuesSection");
+  const valuesEl = document.getElementById("detailValues");
+  if (formula.values && formula.values.length) {
+    valuesSection.style.display = "";
+    let html = '<table class="values-table"><thead><tr><th>Величина / вещество</th><th>Значение</th></tr></thead><tbody>';
+    formula.values.forEach(([name, val]) => {
+      html += `<tr><td>${name}</td><td>${val}</td></tr>`;
+    });
+    html += "</tbody></table>";
+    valuesEl.innerHTML = html;
+  } else {
+    valuesSection.style.display = "none";
+  }
+
+  let stepsHtml = '<ol class="steps">';
+  formula.example.forEach(step => { stepsHtml += `<li>${step}</li>`; });
+  stepsHtml += "</ol>";
+  if (formula.answer) {
+    stepsHtml += `<div class="answer-badge">Ответ: ${formula.answer}</div>`;
+  }
+  document.getElementById("detailExample").innerHTML = stepsHtml;
+
+  const noteSection = document.getElementById("noteSection");
+  if (formula.note) {
+    noteSection.style.display = "";
+    document.getElementById("detailNote").innerHTML = `<strong>Важно:</strong> ${formula.note}`;
+  } else {
+    noteSection.style.display = "none";
+  }
+
+  page.classList.add("active");
+  document.body.classList.add("page-open");
+  page.scrollTop = 0;
+}
+
+function closePage() {
+  page.classList.remove("active");
+  document.body.classList.remove("page-open");
+}
+
+/* закрытие по Esc */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closePage();
+});
+</script>
+</body>
+</html>
